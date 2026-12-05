@@ -8,6 +8,12 @@ const LOGIN = process.env.GH_LOGIN || "sajal-01";
 const TOKEN = process.env.GH_TOKEN;
 const OUT = process.env.OUT_FILE || "assets/github-stats.svg";
 
+// External repos you contribute to count toward the language bar, but each one is
+// capped (bytes) so a single huge project can't drown out your own code.
+const EXTERNAL_LANG_CAP = Number(process.env.EXTERNAL_LANG_CAP || 100_000);
+// Count repos you've contributed to (not owned) in the "Repositories" number.
+const COUNT_EXTERNAL_REPOS = (process.env.COUNT_EXTERNAL_REPOS ?? "true") !== "false";
+
 if (!TOKEN) {
   console.error("GH_TOKEN is not set");
   process.exit(1);
@@ -21,6 +27,8 @@ const C = {
   label: "#FFFFFF",
   muted: "#8B949E",
   track: "#161B22",
+  fire: ["#FFB000", "#FFE45C"], // outer flame, inner flame (2-tone yellow)
+  cal: ["#FFFFFF", "#8E98A3"], // header/dots, body (2-tone white)
   heat: ["#161B22", "#0E4429", "#006D32", "#26A641", "#39D353"],
   langs: ["#39D353", "#0F5323", "#7EE787", "#238636", "#B7F5C4", "#1A7F37"],
 };
@@ -43,6 +51,8 @@ async function gql(query, variables = {}) {
   return json.data;
 }
 
+const LANGS = `languages(first:10,orderBy:{field:SIZE,direction:DESC}){edges{size node{name}}}`;
+
 async function fetchRepos() {
   const repos = [];
   let after = null;
@@ -52,10 +62,7 @@ async function fetchRepos() {
         user(login:$login){
           repositories(ownerAffiliations:OWNER,isFork:false,first:100,after:$after){
             pageInfo{hasNextPage endCursor}
-            nodes{
-              stargazerCount
-              languages(first:10,orderBy:{field:SIZE,direction:DESC}){edges{size node{name}}}
-            }
+            nodes{ stargazerCount ${LANGS} }
           }
         }
       }`,
@@ -64,6 +71,30 @@ async function fetchRepos() {
     const r = d.user.repositories;
     repos.push(...r.nodes);
     after = r.pageInfo.hasNextPage ? r.pageInfo.endCursor : null;
+  } while (after);
+  return repos;
+}
+
+// Repos you don't own but committed to / opened PRs or issues / reviewed in
+async function fetchExternalRepos() {
+  const repos = [];
+  let after = null;
+  do {
+    const d = await gql(
+      `query($login:String!,$after:String){
+        user(login:$login){
+          repositoriesContributedTo(first:50,after:$after,includeUserRepositories:false,
+            contributionTypes:[COMMIT,PULL_REQUEST,ISSUE,PULL_REQUEST_REVIEW]){
+            pageInfo{hasNextPage endCursor}
+            nodes{ ${LANGS} }
+          }
+        }
+      }`,
+      { login: LOGIN, after }
+    );
+    const r = d.user.repositoriesContributedTo;
+    repos.push(...r.nodes);
+    after = r.pageInfo.hasNextPage && repos.length < 200 ? r.pageInfo.endCursor : null;
   } while (after);
   return repos;
 }
@@ -92,30 +123,36 @@ const { user } = await gql(
   `query($login:String!){
     user(login:$login){
       name login createdAt
-      followers{totalCount}
       pullRequests{totalCount}
-      issues{totalCount}
     }
   }`,
   { login: LOGIN }
 );
 
-const [repos, years] = await Promise.all([fetchRepos(), fetchContributionYears(user.createdAt)]);
+const [repos, external, years] = await Promise.all([
+  fetchRepos(),
+  fetchExternalRepos(),
+  fetchContributionYears(user.createdAt),
+]);
 
-const stars = repos.reduce((s, r) => s + r.stargazerCount, 0);
 const commits = years.reduce(
   (s, y) => s + y.totalCommitContributions + y.restrictedContributionsCount,
   0
 );
 const totalContribs = years.reduce((s, y) => s + y.contributionCalendar.totalContributions, 0);
+const repoCount = repos.length + (COUNT_EXTERNAL_REPOS ? external.length : 0);
 
-// language bytes across owned, non-fork repos
+// languages: owned repos by bytes, external repos capped per repo
 const langBytes = new Map();
-for (const r of repos) {
-  for (const e of r.languages.edges) {
-    langBytes.set(e.node.name, (langBytes.get(e.node.name) ?? 0) + e.size);
+const addLangs = (repo, cap = Infinity) => {
+  const total = repo.languages.edges.reduce((s, e) => s + e.size, 0);
+  const k = total > cap ? cap / total : 1;
+  for (const e of repo.languages.edges) {
+    langBytes.set(e.node.name, (langBytes.get(e.node.name) ?? 0) + e.size * k);
   }
-}
+};
+repos.forEach((r) => addLangs(r));
+external.forEach((r) => addLangs(r, EXTERNAL_LANG_CAP));
 const langTotal = [...langBytes.values()].reduce((a, b) => a + b, 0) || 1;
 const topLangs = [...langBytes.entries()]
   .sort((a, b) => b[1] - a[1])
@@ -157,6 +194,13 @@ if (i >= 0 && counts.get(dates[i]) > 0) {
   }
 }
 
+// time since last contribution
+const todayISO = new Date().toISOString().slice(0, 10);
+const lastActive = [...dates].reverse().find((d) => counts.get(d) > 0);
+const daysAgo = lastActive ? Math.round((Date.parse(todayISO) - Date.parse(lastActive)) / 86400000) : null;
+const ago =
+  daysAgo === null ? "none yet" : daysAgo <= 0 ? "today" : daysAgo === 1 ? "yesterday" : `${daysAgo} days ago`;
+
 // ---- render -------------------------------------------------------------
 const esc = (s) =>
   String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -174,74 +218,122 @@ const text = (x, y, str, { size = 18, fill = C.label, weight = 400, anchor = "mi
   `<text x="${x}" y="${y}" font-size="${size}" font-weight="${weight}" fill="${fill}" text-anchor="${anchor}">${esc(str)}</text>`;
 const hline = (y) => `<line x1="40" y1="${y}" x2="860" y2="${y}" stroke="${C.border}"/>`;
 
+// icons (24x24 design box, drawn at height s)
+const flame = (x, y, s) => `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${(s / 24).toFixed(3)})">
+<path d="M12.6 1.2C13.3 5.1 15.8 7.2 17.6 9.7c1.7 2.4 2.4 4.6 1.8 7.1-.8 3.5-3.8 6-7.4 6s-6.7-2.6-7.3-6.2c-.4-2.4.4-4.6 1.9-6.3.3 1.7 1.2 2.8 2.4 3.3-.4-4 .8-8.5 3.2-12.4z" fill="${C.fire[0]}"/>
+<path d="M12 21.2c-2.2 0-3.9-1.6-3.9-3.7 0-2.1 1.7-3.4 3-5.8.9 1.7 4.8 3.2 4.8 5.8 0 2.1-1.7 3.7-3.9 3.7z" fill="${C.fire[1]}"/>
+</g>`;
+const calendar = (x, y, s) => `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${(s / 24).toFixed(3)})">
+<rect x="2.5" y="4.5" width="19" height="17" rx="3.5" fill="${C.cal[1]}"/>
+<path d="M2.5 8A3.5 3.5 0 0 1 6 4.5h12A3.5 3.5 0 0 1 21.5 8v2.5h-19z" fill="${C.cal[0]}"/>
+<rect x="7" y="1.5" width="2.4" height="5.2" rx="1.2" fill="${C.cal[0]}"/>
+<rect x="14.6" y="1.5" width="2.4" height="5.2" rx="1.2" fill="${C.cal[0]}"/>
+<rect x="6" y="13" width="2.8" height="2.4" rx=".6" fill="${C.cal[0]}"/>
+<rect x="10.6" y="13" width="2.8" height="2.4" rx=".6" fill="${C.cal[0]}"/>
+<rect x="15.2" y="13" width="2.8" height="2.4" rx=".6" fill="${C.cal[0]}"/>
+<rect x="6" y="17.2" width="2.8" height="2.4" rx=".6" fill="${C.cal[0]}"/>
+<rect x="10.6" y="17.2" width="2.8" height="2.4" rx=".6" fill="${C.cal[0]}"/>
+</g>`;
+
+// icon + big number, centered together on cx
+function iconNumber(cx, baseline, icon, value, size) {
+  const str = fmt(value);
+  const s = size * 0.82;
+  const gap = 8;
+  const total = s + gap + str.length * size * 0.58;
+  const x0 = cx - total / 2;
+  const top = baseline - size * 0.36 - s / 2;
+  return (
+    icon(x0, top, s) +
+    text(x0 + s + gap, baseline, str, { size, fill: C.green, weight: 700, anchor: "start" })
+  );
+}
+
 const W = 900;
-const H = 870;
 const cols = [150, 450, 750];
+const NUM = 50;
+const Y = {
+  num: 170,
+  label: 250,
+  sub: 277,
+  rule1: 306,
+  stat: 366,
+  statLabel: 394,
+  rule2: 426,
+  langTitle: 464,
+  bar: 480,
+  legend: 534,
+  rule3: 596,
+  heatTitle: 632,
+  heat: 654,
+};
+const H = Y.heat + 7 * 15 + 27;
 const out = [];
 
 out.push(`<rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="18" fill="${C.bg}" stroke="${C.border}" stroke-width="2"/>`);
 out.push(text(40, 52, `${user.name || user.login}'s GitHub Stats`, { size: 28, weight: 700, anchor: "start" }));
-out.push(text(W - 40, 50, `Updated ${fmtDate(new Date().toISOString().slice(0, 10))}`, { size: 14, fill: C.muted, anchor: "end" }));
+out.push(
+  text(W - 40, 50, `Updated ${fmtDate(todayISO)}  ·  Last contribution ${ago}`, {
+    size: 14,
+    fill: C.muted,
+    anchor: "end",
+  })
+);
 
 // streak row
-out.push(`<line x1="300" y1="100" x2="300" y2="275" stroke="${C.border}"/>`);
-out.push(`<line x1="600" y1="100" x2="600" y2="275" stroke="${C.border}"/>`);
-out.push(text(cols[0], 168, fmt(totalContribs), { size: 54, fill: C.green, weight: 700 }));
-out.push(text(cols[0], 245, "Total Contributions", { size: 20 }));
-out.push(text(cols[0], 272, `${fmtDate(user.createdAt.slice(0, 10))} - Present`, { size: 14, fill: C.muted }));
+out.push(`<line x1="300" y1="100" x2="300" y2="282" stroke="${C.border}"/>`);
+out.push(`<line x1="600" y1="100" x2="600" y2="282" stroke="${C.border}"/>`);
 
-out.push(`<circle cx="${cols[1]}" cy="150" r="62" fill="none" stroke="${C.green}" stroke-width="7"/>`);
-out.push(text(cols[1], 168, fmt(current.len), { size: 54, fill: C.green, weight: 700 }));
-out.push(text(cols[1], 245, "Current Streak", { size: 20 }));
-out.push(text(cols[1], 272, range(current.start, current.end), { size: 14, fill: C.muted }));
+out.push(text(cols[0], Y.num, fmt(totalContribs), { size: NUM, fill: C.green, weight: 700 }));
+out.push(text(cols[0], Y.label, "Total Contributions", { size: 20 }));
+out.push(text(cols[0], Y.sub, `${fmtDate(user.createdAt.slice(0, 10))} - Present`, { size: 14, fill: C.muted }));
 
-out.push(text(cols[2], 168, fmt(longest.len), { size: 54, fill: C.green, weight: 700 }));
-out.push(text(cols[2], 245, "Longest Streak", { size: 20 }));
-out.push(text(cols[2], 272, range(longest.start, longest.end), { size: 14, fill: C.muted }));
+out.push(`<circle cx="${cols[1]}" cy="152" r="74" fill="none" stroke="${C.green}" stroke-width="7"/>`);
+out.push(iconNumber(cols[1], Y.num, flame, current.len, NUM));
+out.push(text(cols[1], Y.label, "Current Streak", { size: 20 }));
+out.push(text(cols[1], Y.sub, range(current.start, current.end), { size: 14, fill: C.muted }));
 
-out.push(hline(300));
+out.push(iconNumber(cols[2], Y.num, calendar, longest.len, NUM));
+out.push(text(cols[2], Y.label, "Longest Streak", { size: 20 }));
+out.push(text(cols[2], Y.sub, range(longest.start, longest.end), { size: 14, fill: C.muted }));
 
-// stats grid
-const grid = [
-  ["Total Stars", stars],
+out.push(hline(Y.rule1));
+
+// stats row
+[
   ["Total Commits", commits],
   ["Pull Requests", user.pullRequests.totalCount],
-  ["Issues", user.issues.totalCount],
-  ["Repositories", repos.length],
-  ["Followers", user.followers.totalCount],
-];
-grid.forEach(([label, value], idx) => {
-  const x = cols[idx % 3];
-  const row = Math.floor(idx / 3);
-  out.push(text(x, 362 + row * 90, fmt(value), { size: 44, fill: C.green, weight: 700 }));
-  out.push(text(x, 390 + row * 90, label, { size: 20 }));
+  ["Repositories", repoCount],
+].forEach(([label, value], idx) => {
+  out.push(text(cols[idx], Y.stat, fmt(value), { size: 44, fill: C.green, weight: 700 }));
+  out.push(text(cols[idx], Y.statLabel, label, { size: 20 }));
 });
 
-out.push(hline(512));
+out.push(hline(Y.rule2));
 
 // languages
-out.push(text(40, 550, "Top Languages", { size: 22, weight: 700, anchor: "start" }));
-out.push(`<defs><clipPath id="bar"><rect x="40" y="566" width="820" height="16" rx="8"/></clipPath></defs>`);
-out.push(`<rect x="40" y="566" width="820" height="16" rx="8" fill="${C.track}"/>`);
+out.push(text(40, Y.langTitle, "Top Languages", { size: 22, weight: 700, anchor: "start" }));
+out.push(`<defs><clipPath id="bar"><rect x="40" y="${Y.bar}" width="820" height="16" rx="8"/></clipPath></defs>`);
+out.push(`<rect x="40" y="${Y.bar}" width="820" height="16" rx="8" fill="${C.track}"/>`);
 let bx = 40;
 const segs = topLangs.map((l, n) => {
   const w = (l.pct / 100) * 820;
-  const seg = `<rect x="${bx.toFixed(1)}" y="566" width="${w.toFixed(1)}" height="16" fill="${C.langs[n]}" stroke="${C.bg}" stroke-width="1"/>`;
+  const seg = `<rect x="${bx.toFixed(1)}" y="${Y.bar}" width="${w.toFixed(1)}" height="16" fill="${C.langs[n]}" stroke="${C.bg}" stroke-width="1"/>`;
   bx += w;
   return seg;
 });
 out.push(`<g clip-path="url(#bar)">${segs.join("")}</g>`);
 topLangs.forEach((l, n) => {
   const x = 40 + (n % 3) * 273;
-  const y = 620 + Math.floor(n / 3) * 30;
+  const y = Y.legend + Math.floor(n / 3) * 30;
   out.push(`<circle cx="${x + 7}" cy="${y - 6}" r="6" fill="${C.langs[n]}"/>`);
   out.push(text(x + 22, y, `${l.name} ${l.pct.toFixed(1)}%`, { size: 17, anchor: "start" }));
 });
 
-out.push(hline(682));
+out.push(hline(Y.rule3));
 
 // heatmap (last 53 weeks)
-out.push(text(40, 718, "Contribution Activity", { size: 22, weight: 700, anchor: "start" }));
+out.push(text(40, Y.heatTitle, "Contribution Activity", { size: 22, weight: 700, anchor: "start" }));
 const iso = (d) => d.toISOString().slice(0, 10);
 const DAY = 86400000;
 const end = new Date(`${dates.at(-1)}T00:00:00Z`);
@@ -261,7 +353,7 @@ out.push(
   cells
     .map((c) => {
       const lvl = c.n === 0 ? 0 : Math.min(4, Math.ceil((c.n / max) * 4));
-      return `<rect x="${gx + c.w * 15}" y="${740 + c.d * 15}" width="12" height="12" rx="3" fill="${C.heat[lvl]}"/>`;
+      return `<rect x="${gx + c.w * 15}" y="${Y.heat + c.d * 15}" width="12" height="12" rx="3" fill="${C.heat[lvl]}"/>`;
     })
     .join("")
 );
