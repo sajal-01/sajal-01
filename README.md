@@ -1,4 +1,4 @@
-<h1 align="center">Hi, I'm Sajal Kumar 👋</h1>
+<h1 align="center">Hi👋 I'm Sajal Kumar</h1>
 
 <p align="center">
   <b>Developer · Open-source enthusiast · Lifelong learner</b><br>
@@ -25,15 +25,16 @@
 </p>
 
 <!-- Add more badges for the tools you use (React, Node.js, Next.js, etc.) from https://shields.io or https://simpleicons.org -->
+
+<!-- Auto-updated hourly by .github/workflows/stats.yml (scripts/generate-stats.mjs) -->
 <p align="center">
-  <img src="https://streak-stats.demolab.com?user=sajal-01&theme=tokyonight&hide_border=true" alt="GitHub streak">
+  <img src="https://raw.githubusercontent.com/sajal-01/sajal-01/main/assets/github-stats.svg" width="830" alt="GitHub stats">
 </p>
 
 ## 🧑‍💻 About me
-- 📍 Based in **Bengaluru, Karnataka, India**
+- 📍 Based in **Bengaluru, India**
 - 🌱 Continuously learning and exploring new technologies
 - 🤝 Open to **open-source collaboration** and new opportunities
-
 
 
 ## 🤝 Let's connect
@@ -45,7 +46,5 @@ I'm always happy to talk about open source, side projects, or ideas worth buildi
   &nbsp;&nbsp;|&nbsp;&nbsp;
   <a href="https://www.linkedin.com/in/sajal-kumar404/"><img src="https://img.icons8.com/color/48/linkedin.png" width="28" height="28" alt="LinkedIn" align="absmiddle">&nbsp;<b>LinkedIn</b></a>
 </p>
-
-
 
 <p><i>⭐ If you find any of my projects useful, consider giving them a star!</i></p>
