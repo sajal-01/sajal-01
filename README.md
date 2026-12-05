@@ -5,7 +5,7 @@ I'm always happy to talk about open source, projects, or ideas worth building.<b
   <a href="mailto:hi.sajal@outlook.com" ><img src="https://img.icons8.com/fluency/48/microsoft-outlook-2025.png" width="28" height="28" alt="Email" >&nbsp;<b>Email</b></a>
   &nbsp;&nbsp;|&nbsp;&nbsp;
   <a href="https://www.linkedin.com/in/sajal-kumar404"><img src="https://img.icons8.com/color/48/linkedin.png" width="28" height="28" alt="LinkedIn" >&nbsp;<b>LinkedIn</b></a><br>
-<br><br>
+<br>
 
 <p >
   <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript">
