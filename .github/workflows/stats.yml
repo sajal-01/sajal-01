@@ -1,0 +1,42 @@
+name: Update GitHub stats
+
+on:
+  schedule:
+    - cron: "17 * * * *" # every hour
+  workflow_dispatch: # manual "Run workflow" button
+  push:
+    branches: [main]
+    paths:
+      - "scripts/**"
+      - ".github/workflows/stats.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stats
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Generate stats SVG
+        run: node scripts/generate-stats.mjs
+        env:
+          GH_LOGIN: sajal-01
+          # Uses STATS_TOKEN (optional PAT) if you add it, else the built-in token
+          GH_TOKEN: ${{ secrets.STATS_TOKEN || secrets.GITHUB_TOKEN }}
+
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/github-stats.svg
+          git diff --staged --quiet || (git commit -m "chore: update stats" && git push)
