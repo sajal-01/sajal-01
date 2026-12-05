@@ -1,10 +1,10 @@
 <h1 align="center">Hi👋 I'm Sajal Kumar</h1>
 I'm always happy to talk about open source, projects, or ideas worth building.<br><br>
-   <a href="https://iamsajal.vercel.app"><img src="https://img.icons8.com/fluency/48/domain.png" width="28" height="28" alt="Portfolio" align="absmiddle">&nbsp;<b>Portfolio</b></a>
+   <a href="https://iamsajal.vercel.app"><img src="https://img.icons8.com/fluency/48/domain.png" width="28" height="28" alt="Portfolio" >&nbsp;<b>Portfolio</b></a>
   &nbsp;&nbsp;|&nbsp;&nbsp;
-  <a href="mailto:hi.sajal@outlook.com" ><img src="https://img.icons8.com/fluency/48/microsoft-outlook-2025.png" width="28" height="28" alt="Email" align="absmiddle">&nbsp;<b>Email</b></a>
+  <a href="mailto:hi.sajal@outlook.com" ><img src="https://img.icons8.com/fluency/48/microsoft-outlook-2025.png" width="28" height="28" alt="Email" >&nbsp;<b>Email</b></a>
   &nbsp;&nbsp;|&nbsp;&nbsp;
-  <a href="https://www.linkedin.com/in/sajal-kumar404/"><img src="https://img.icons8.com/color/48/linkedin.png" width="28" height="28" alt="LinkedIn" align="absmiddle">&nbsp;<b>LinkedIn</b></a>
+  <a href="https://www.linkedin.com/in/sajal-kumar404/"><img src="https://img.icons8.com/color/48/linkedin.png" width="28" height="28" alt="LinkedIn" >&nbsp;<b>LinkedIn</b></a>
 
 
 <p align="center">
