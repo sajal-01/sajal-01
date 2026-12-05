@@ -1,6 +1,4 @@
 // Generates assets/github-stats.svg from the GitHub GraphQL API.
-// Zero dependencies, needs Node 18+. Run by .github/workflows/stats.yml.
-
 import { mkdir, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
 
@@ -194,12 +192,8 @@ if (i >= 0 && counts.get(dates[i]) > 0) {
   }
 }
 
-// time since last contribution
-const todayISO = new Date().toISOString().slice(0, 10);
-const lastActive = [...dates].reverse().find((d) => counts.get(d) > 0);
-const daysAgo = lastActive ? Math.round((Date.parse(todayISO) - Date.parse(lastActive)) / 86400000) : null;
-const ago =
-  daysAgo === null ? "none yet" : daysAgo <= 0 ? "today" : daysAgo === 1 ? "yesterday" : `${daysAgo} days ago`;
+// moment this data was fetched (shown in the card header)
+const fetchedAt = new Date();
 
 // ---- render -------------------------------------------------------------
 const esc = (s) =>
@@ -273,7 +267,7 @@ const out = [];
 out.push(`<rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="18" fill="${C.bg}" stroke="${C.border}" stroke-width="2"/>`);
 out.push(text(40, 52, `${user.name || user.login}'s GitHub Stats`, { size: 28, weight: 700, anchor: "start" }));
 out.push(
-  text(W - 40, 50, `Updated ${fmtDate(todayISO)}  ·  Last contribution ${ago}`, {
+  text(W - 40, 50, `Fetched ${fmtDate(fetchedAt.toISOString().slice(0, 10))} · ${fetchedAt.toISOString().slice(11, 16)} UTC`, {
     size: 14,
     fill: C.muted,
     anchor: "end",
