@@ -1,14 +1,11 @@
 <h1 align="center">Hi👋 I'm Sajal Kumar</h1>
-
-## 🤝 Let's connect
-I'm always happy to talk about open source, projects, or ideas worth building.
-<p align="center">
+I'm always happy to talk about open source, projects, or ideas worth building.<br>
    <a href="https://iamsajal.vercel.app"><img src="https://img.icons8.com/fluency/48/domain.png" width="28" height="28" alt="Portfolio" align="absmiddle">&nbsp;<b>Portfolio</b></a>
   &nbsp;&nbsp;|&nbsp;&nbsp;
   <a href="mailto:hi.sajal@outlook.com" ><img src="https://img.icons8.com/fluency/48/microsoft-outlook-2025.png" width="28" height="28" alt="Email" align="absmiddle">&nbsp;<b>Email</b></a>
   &nbsp;&nbsp;|&nbsp;&nbsp;
   <a href="https://www.linkedin.com/in/sajal-kumar404/"><img src="https://img.icons8.com/color/48/linkedin.png" width="28" height="28" alt="LinkedIn" align="absmiddle">&nbsp;<b>LinkedIn</b></a>
-</p>
+
 
 <p align="center">
   <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript">
