@@ -1,25 +1,28 @@
 <h1 align="center">Hi👋 I'm Sajal Kumar</h1>
-I'm always happy to talk about open source projects & new ideas. Lets Build!<br><br>
-   <a href="https://imsajal.vercel.app">⭐ &nbsp; <b>My Website</b></a>
-  &nbsp;&nbsp;|&nbsp;&nbsp;
-  <a href="mailto:hi.sajal@outlook.com" ><img src="https://img.icons8.com/fluency/48/microsoft-outlook-2025.png" width="28" height="28" alt="Email" >&nbsp;<b>Email</b></a>
-  &nbsp;&nbsp;|&nbsp;&nbsp;
-  <a href="https://www.linkedin.com/in/sajal-kumar404"><img src="https://img.icons8.com/color/48/linkedin.png" width="28" height="28" alt="LinkedIn" >&nbsp;<b>LinkedIn</b></a><br>
-<br>
+<p align="center">I enjoy building useful software and collaborating on open-source projects.<br>Have an idea or a project in mind? Send me an email or connect with me on LinkedIn below.</p>
 
-<p>
-  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript">
-  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black" alt="JavaScript">
-  <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python">
-  <img src="https://img.shields.io/badge/Jupyter-F37626?style=flat-square&logo=jupyter&logoColor=white" alt="Jupyter">
-  <img src="https://img.shields.io/badge/Google%20Colab-F9AB00?style=flat-square&logo=googlecolab&logoColor=white" alt="Google Colab">
-  <img src="https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white" alt="Git">
-  <img src="https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white" alt="GitHub">
-  <img src="https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white" alt="Vercel">
+<p align="center">
+  <a href="https://imsajal.vercel.app"><img src="./icons/star.svg" width="20" height="20" alt="Star">&nbsp;<b>My&nbsp;Website</b></a>&nbsp;&nbsp;⚡
+  <a href="mailto:hi.sajal@outlook.com"><img src="./icons/mail.svg" width="20" height="20" alt="Email">&nbsp;<b>Email</b></a>&nbsp;&nbsp;⚡
+  <a href="https://www.linkedin.com/in/sajal-kumar404"><img src="./icons/linkedin.svg" width="20" height="20" alt="LinkedIn">&nbsp;<b>LinkedIn</b></a>
+</p>
+
+
+
+<h2 align="center">Tools I Build With</h2>
+
+<p align="center">
+  <img src="./icons/typescript.svg" alt="" width="20" height="20">&#8288;&nbsp;TypeScript&ensp;
+  <img src="./icons/javascript.svg" alt="" width="20" height="20">&#8288;&nbsp;JavaScript&ensp;
+  <img src="./icons/python.svg" alt="" width="20" height="20">&#8288;&nbsp;Python&ensp;
+  <img src="./icons/nodejs.svg" alt="" width="20" height="20">&#8288;&nbsp;Node.js&ensp;
+  <img src="./icons/postgresql.svg" alt="" width="20" height="20">&#8288;&nbsp;PostgreSQL&ensp;
+  <img src="./icons/gcp.svg" alt="" width="20" height="20">&#8288;&nbsp;GCP & Firebase&ensp;
+  <img src="./icons/aws.svg" alt="" width="20" height="20">&#8288;&nbsp;AWS&ensp;
+  <img src="./icons/docker.svg" alt="" width="20" height="20">&#8288;&nbsp;Docker
 </p>
 
 <!-- Auto-updated hourly by github workflows -->
 <p align="center">
-    <a href="https://imsajal.vercel.app"><b>⭐ &nbsp; My Website</b></a>
   <img src="https://raw.githubusercontent.com/sajal-01/sajal-01/main/assets/github-stats.svg" width="830" alt="GitHub stats">
 </p>
