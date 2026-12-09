@@ -1,13 +1,13 @@
 <h1 align="center">Hi👋 I'm Sajal Kumar</h1>
-I'm always happy to talk about open source, projects, or ideas worth building.<br><br>
-   <a href="https://iamsajal.vercel.app"><img src="https://img.icons8.com/fluency/48/domain.png" width="28" height="28" alt="Portfolio" >&nbsp;<b>Portfolio</b></a>
+I'm always happy to talk about open source projects & new ideas. Lets Build!<br><br>
+   <a href="https://imsajal.vercel.app">⭐ &nbsp; <b>My Website</b></a>
   &nbsp;&nbsp;|&nbsp;&nbsp;
   <a href="mailto:hi.sajal@outlook.com" ><img src="https://img.icons8.com/fluency/48/microsoft-outlook-2025.png" width="28" height="28" alt="Email" >&nbsp;<b>Email</b></a>
   &nbsp;&nbsp;|&nbsp;&nbsp;
   <a href="https://www.linkedin.com/in/sajal-kumar404"><img src="https://img.icons8.com/color/48/linkedin.png" width="28" height="28" alt="LinkedIn" >&nbsp;<b>LinkedIn</b></a><br>
 <br>
 
-<p >
+<p>
   <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript">
   <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black" alt="JavaScript">
   <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python">
@@ -20,5 +20,6 @@ I'm always happy to talk about open source, projects, or ideas worth building.<b
 
 <!-- Auto-updated hourly by github workflows -->
 <p align="center">
+    <a href="https://imsajal.vercel.app"><b>⭐ &nbsp; My Website</b></a>
   <img src="https://raw.githubusercontent.com/sajal-01/sajal-01/main/assets/github-stats.svg" width="830" alt="GitHub stats">
 </p>
