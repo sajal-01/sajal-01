@@ -2,10 +2,10 @@
 <title>GitHub stats for Sajal Kumar</title>
 <rect x="1" y="1" width="898" height="784" rx="18" fill="#0D1117" stroke="#30363D" stroke-width="2"/>
 <text x="40" y="52" font-size="28" font-weight="700" fill="#FFFFFF" text-anchor="start">Sajal Kumar's GitHub Stats</text>
-<text x="860" y="50" font-size="14" font-weight="400" fill="#8B949E" text-anchor="end">Fetched Dec 20, 2026 · 04:57 UTC</text>
+<text x="860" y="50" font-size="14" font-weight="400" fill="#8B949E" text-anchor="end">Fetched Dec 20, 2026 · 10:49 UTC</text>
 <line x1="300" y1="100" x2="300" y2="282" stroke="#30363D"/>
 <line x1="600" y1="100" x2="600" y2="282" stroke="#30363D"/>
-<text x="150" y="170" font-size="50" font-weight="700" fill="#39D353" text-anchor="middle">1,228</text>
+<text x="150" y="170" font-size="50" font-weight="700" fill="#39D353" text-anchor="middle">1,230</text>
 <text x="150" y="250" font-size="20" font-weight="400" fill="#FFFFFF" text-anchor="middle">Total Contributions</text>
 <text x="150" y="277" font-size="14" font-weight="400" fill="#8B949E" text-anchor="middle">Oct 3, 2021 - Present</text>
 <circle cx="450" cy="152" r="74" fill="none" stroke="#39D353" stroke-width="7"/>
@@ -29,7 +29,7 @@
 <text x="750" y="250" font-size="20" font-weight="400" fill="#FFFFFF" text-anchor="middle">Longest Streak</text>
 <text x="750" y="277" font-size="14" font-weight="400" fill="#8B949E" text-anchor="middle">Dec 9, 2026 - Dec 20, 2026</text>
 <line x1="40" y1="306" x2="860" y2="306" stroke="#30363D"/>
-<text x="150" y="366" font-size="44" font-weight="700" fill="#39D353" text-anchor="middle">1,168</text>
+<text x="150" y="366" font-size="44" font-weight="700" fill="#39D353" text-anchor="middle">1,170</text>
 <text x="150" y="394" font-size="20" font-weight="400" fill="#FFFFFF" text-anchor="middle">Total Commits</text>
 <text x="450" y="366" font-size="44" font-weight="700" fill="#39D353" text-anchor="middle">13</text>
 <text x="450" y="394" font-size="20" font-weight="400" fill="#FFFFFF" text-anchor="middle">Pull Requests</text>
@@ -39,17 +39,17 @@
 <text x="40" y="464" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="start">Top Languages</text>
 <defs><clipPath id="bar"><rect x="40" y="480" width="820" height="16" rx="8"/></clipPath></defs>
 <rect x="40" y="480" width="820" height="16" rx="8" fill="#161B22"/>
-<g clip-path="url(#bar)"><rect x="40.0" y="480" width="409.7" height="16" fill="#39D353" stroke="#0D1117" stroke-width="1"/><rect x="449.7" y="480" width="331.0" height="16" fill="#0F5323" stroke="#0D1117" stroke-width="1"/><rect x="780.7" y="480" width="40.0" height="16" fill="#7EE787" stroke="#0D1117" stroke-width="1"/><rect x="820.6" y="480" width="28.1" height="16" fill="#238636" stroke="#0D1117" stroke-width="1"/><rect x="848.8" y="480" width="6.7" height="16" fill="#B7F5C4" stroke="#0D1117" stroke-width="1"/><rect x="855.4" y="480" width="2.6" height="16" fill="#1A7F37" stroke="#0D1117" stroke-width="1"/></g>
+<g clip-path="url(#bar)"><rect x="40.0" y="480" width="409.9" height="16" fill="#39D353" stroke="#0D1117" stroke-width="1"/><rect x="449.9" y="480" width="330.5" height="16" fill="#0F5323" stroke="#0D1117" stroke-width="1"/><rect x="780.4" y="480" width="39.9" height="16" fill="#7EE787" stroke="#0D1117" stroke-width="1"/><rect x="820.3" y="480" width="28.1" height="16" fill="#238636" stroke="#0D1117" stroke-width="1"/><rect x="848.4" y="480" width="7.0" height="16" fill="#B7F5C4" stroke="#0D1117" stroke-width="1"/><rect x="855.5" y="480" width="2.6" height="16" fill="#1A7F37" stroke="#0D1117" stroke-width="1"/></g>
 <circle cx="47" cy="528" r="6" fill="#39D353"/>
 <text x="62" y="534" font-size="17" font-weight="400" fill="#FFFFFF" text-anchor="start">TypeScript 50.0%</text>
 <circle cx="320" cy="528" r="6" fill="#0F5323"/>
-<text x="335" y="534" font-size="17" font-weight="400" fill="#FFFFFF" text-anchor="start">Rust 40.4%</text>
+<text x="335" y="534" font-size="17" font-weight="400" fill="#FFFFFF" text-anchor="start">Rust 40.3%</text>
 <circle cx="593" cy="528" r="6" fill="#7EE787"/>
 <text x="608" y="534" font-size="17" font-weight="400" fill="#FFFFFF" text-anchor="start">Jupyter Notebook 4.9%</text>
 <circle cx="47" cy="558" r="6" fill="#238636"/>
 <text x="62" y="564" font-size="17" font-weight="400" fill="#FFFFFF" text-anchor="start">JavaScript 3.4%</text>
 <circle cx="320" cy="558" r="6" fill="#B7F5C4"/>
-<text x="335" y="564" font-size="17" font-weight="400" fill="#FFFFFF" text-anchor="start">CSS 0.8%</text>
+<text x="335" y="564" font-size="17" font-weight="400" fill="#FFFFFF" text-anchor="start">CSS 0.9%</text>
 <circle cx="593" cy="558" r="6" fill="#1A7F37"/>
 <text x="608" y="564" font-size="17" font-weight="400" fill="#FFFFFF" text-anchor="start">Python 0.3%</text>
 <line x1="40" y1="596" x2="860" y2="596" stroke="#30363D"/>
